@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학과 홈페이지</title>
+  <style>
+    :root {
+      --primary-color: #1e3a8a;
+      --primary-hover: #172554;
+      --accent-color: #0284c7;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --white: #ffffff;
+      --card-border: #e2e8f0;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* 네비게이션 바 */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* 공통 섹션 레이아웃 */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #0369a1);
+      color: var(--white);
+      text-align: center;
+      padding: 6rem 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      background: var(--white);
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .hero-btn:hover {
+      background: #f1f5f9;
+    }
+
+    /* 학과 소개 카드 */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .intro-card {
+      background: var(--bg-light);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      text-align: center;
+    }
+
+    .intro-card h3 {
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    /* 교육과정 섹션 */
+    .curriculum-section {
+      background-color: var(--bg-light);
+    }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .curriculum-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--accent-color);
+    }
+
+    .curriculum-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .curriculum-card ul {
+      list-style-position: inside;
+      color: var(--text-dark);
+    }
+
+    .curriculum-card li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* 실습실 갤러리 섹션 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .gallery-content {
+      padding: 1.5rem;
+    }
+
+    .gallery-badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .gallery-content h3 {
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-content p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* 공지사항 및 자료실 (탭) 섹션 */
+    .board-section {
+      background-color: var(--bg-light);
+    }
+
+    .tab-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .tab-header {
+      display: flex;
+      border-bottom: 1px solid var(--card-border);
+      background: #f1f5f9;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-color);
+      background: var(--white);
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 1.5rem;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .board-list {
+      list-style: none;
+    }
+
+    .board-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0.5rem;
+      border-bottom: 1px solid var(--card-border);
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: background-color 0.2s;
+    }
+
+    .board-item:last-child {
+      border-bottom: none;
+    }
+
+    .board-item:hover {
+      background-color: #f8fafc;
+    }
+
+    .board-item-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .tag-notice {
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .tag-file {
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .board-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* 교수진 소개 섹션 */
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .faculty-card {
+      background: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .faculty-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+
+    .faculty-img {
+      width: 100%;
+      height: 220px;
+      background-color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .faculty-info {
+      padding: 1.5rem;
+    }
+
+    .faculty-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .faculty-info .role {
+      color: var(--accent-color);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .faculty-info p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    /* 푸터 */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 3rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-left h4 {
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    /* 반응형 레이아웃 */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      nav ul {
+        gap: 0.75rem;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+      }
+      section {
+        padding: 3.5rem 1rem;
+      }
+      .board-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+      .board-date {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 네비게이션 바 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">학과 공식 홈페이지</a>
+      <nav>
+        <ul>
+          <li><a href="#about">학과소개</a></li>
+          <li><a href="#curriculum">교육과정</a></li>
+          <li><a href="#gallery">실습실</a></li>
+          <li><a href="#faculty">교수진</a></li>
+          <li><a href="#board">열린마당</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 히어로 섹션 -->
+  <section class="hero">
+    <div class="container">
+      <h1>미래 산업을 선도하는 현장 맞춤형 전문 인재</h1>
+      <p>체계적인 국가자격 취득 로드맵과 첨단 실습 인프라로 역량 있는 전문가를 양성합니다.</p>
+      <a href="#curriculum" class="hero-btn">교육과정 살펴보기</a>
+    </div>
+  </section>
+
+  <!-- 학과 소개 섹션 -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>학과 소개</h2>
+        <p>우리 학과가 추구하는 핵심 인재상입니다.</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-card">
+          <h3>현장 실무 중심</h3>
+          <p>산업 현장에서 요구하는 직무 기술과 공학적 해석 능력을 바탕으로 실무형 교육을 진행합니다.</p>
+        </div>
+        <div class="intro-card">
+          <h3>첨단 실습 환경</h3>
+          <p>최신 산업 트렌드를 반영한 시퀀스, PLC, 자동화 제어 실습 장비를 구축하여 운영합니다.</p>
+        </div>
+        <div class="intro-card">
+          <h3>산학 맞춤형 취업</h3>
+          <p>지역 우수 산업체 협약 프로그램 및 맞춤형 자격증 취득 지원을 통해 취업을 완성합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 교육과정 섹션 -->
+  <section id="curriculum" class="curriculum-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>교육과정 로드맵</h2>
+        <p>기초부터 산학 프로젝트까지 단계별 교육 체계입니다.</p>
+      </div>
+      <div class="curriculum-grid">
+        <div class="curriculum-card">
+          <h3>1학년: 기초 공학 역량</h3>
+          <ul>
+            <li>공학 기초 이론 및 회로 해석</li>
+            <li>CAD 도면 설계 기초</li>
+            <li>전기/전자 기본 계측 실습</li>
+            <li>안전 관리 및 기초 공학 실습</li>
+          </ul>
+        </div>
+        <div class="curriculum-card">
+          <h3>2학년: 응용 및 자동화 제어</h3>
+          <ul>
+            <li>PLC 프로그래밍 및 제어 실습</li>
+            <li>전력 제어 및 모터 드라이브</li>
+            <li>시퀀스 회로 설계 및 응용</li>
+            <li>국가기술자격 취득 집중 과정</li>
+          </ul>
+        </div>
+        <div class="curriculum-card">
+          <h3>3학년: 캡스톤 및 산학 연계</h3>
+          <ul>
+            <li>산학 융합 캡스톤 디자인</li>
+            <li>스마트 팩토리 시스템 제어</li>
+            <li>현장 실습 및 산업체 인턴십</li>
+            <li>포트폴리오 및 취업 면접 대비</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 실습실 갤러리 섹션 -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>실습실 안내</h2>
+        <p>현장과 동일한 환경의 최첨단 실습 인프라를 갖추고 있습니다.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <div class="gallery-img">실습실 사진 1</div>
+          <div class="gallery-content">
+            <span class="gallery-badge">공학관 201호</span>
+            <h3>PLC 및 자동화 제어 실습실</h3>
+            <p>XG5000 및 산업용 PLC 모듈을 기반으로 시퀀스 제어 회로 설계와 현장 구동 실습을 진행합니다.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img">실습실 사진 2</div>
+          <div class="gallery-content">
+            <span class="gallery-badge">공학관 203호</span>
+            <h3>스마트 전력 변환 실습실</h3>
+            <p>전력전자 시스템, 인버터 및 에너지 계측 장비를 활용한 전력 변환 종합 실습실입니다.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img">실습실 사진 3</div>
+          <div class="gallery-content">
+            <span class="gallery-badge">공학관 205호</span>
+            <h3>캡스톤 디자인 프로젝트실</h3>
+            <p>학생들이 주도적으로 산학 융합 아이디어를 시제품으로 제작하고 테스트할 수 있는 연구 공간입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 열린 마당: 공지사항 및 자료실 탭 섹션 -->
+  <section id="board" class="board-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>열린 마당</h2>
+        <p>학과의 최신 소식과 각종 서식 자료를 확인하세요.</p>
+      </div>
+
+      <div class="tab-container">
+        <!-- 탭 헤더 -->
+        <div class="tab-header">
+          <button class="tab-btn active" onclick="openTab(event, 'noticeTab')">공지사항</button>
+          <button class="tab-btn" onclick="openTab(event, 'resourceTab')">서식 및 자료실</button>
+        </div>
+
+        <!-- 공지사항 탭 내용 -->
+        <div id="noticeTab" class="tab-content active">
+          <ul class="board-list">
+            <li>
+              <a href="#" class="board-item">
+                <span class="board-item-title">
+                  <span class="tag-notice">필독</span>
+                  2026학년도 2학기 전공 자격증 취득 특별반 모집 안내
+                </span>
+                <span class="board-date">2026-08-18</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="board-item">
+                <span class="board-item-title">
+                  <span class="tag-notice">안내</span>
+                  하계 산학연계 현장실습 결과보고서 제출 기한 안내
+                </span>
+                <span class="board-date">2026-08-10</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="board-item">
+                <span class="board-item-title">
+                  <span class="tag-notice">행사</span>
+                  2026 캡스톤 디자인 경진대회 참가 신청 공고
+                </span>
+                <span class="board-date">2026-07-25</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="board-item">
+                <span class="board-item-title">
+                  <span class="tag-notice">장학</span>
+                  학과 우수 인재 장학금 신청 및 서류 제출 일정
+                </span>
+                <span class="board-date">2026-07-15</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 서식 및 자료실 탭 내용 -->
+        <div id="resourceTab" class="tab-content">
+          <ul class="board-list">
+            <li>
+              <a href="#" class="board-item">
+                <span class="board-item-title">
+                  <span class="tag-file">HWP</span>
+                  [서식] 산학협력 현장실습 주간보고서 및 출근부 양식
+                </span>
+                <span class="board-date">2026-08-01</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="board-item">
+                <span class="board-item-title">
+                  <span class="tag-file">DOCX</span>
+                  [서식] 캡스톤 디자인 과제제안서 및 연구계획서 양식
+                </span>
+                <span class="board-date">2026-07-20</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="board-item">
+                <span class="board-item-title">
+                  <span class="tag-file">PDF</span>
+                  2026학년도 학과 교육과정 이수체계도 및 가이드북
+                </span>
+                <span class="board-date">2026-03-02</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 교수진 소개 섹션 -->
+  <section id="faculty">
+    <div class="container">
+      <div class="section-title">
+        <h2>교수진 소개</h2>
+        <p>열정과 전문성을 갖춘 교수진이 함께합니다.</p>
+      </div>
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <div class="faculty-img">교수 사진</div>
+          <div class="faculty-info">
+            <h3>홍길동</h3>
+            <div class="role">학과장 / 교수</div>
+            <p><strong>전공:</strong> 전력 시스템 및 제어 공학</p>
+            <p><strong>연구실:</strong> 공학관 301호</p>
+            <p><strong>이메일:</strong> professor1@univ.ac.kr</p>
+          </div>
+        </div>
+        <div class="faculty-card">
+          <div class="faculty-img">교수 사진</div>
+          <div class="faculty-info">
+            <h3>이영희</h3>
+            <div class="role">교수</div>
+            <p><strong>전공:</strong> 자동화 설비 및 PLC 제어</p>
+            <p><strong>연구실:</strong> 공학관 302호</p>
+            <p><strong>이메일:</strong> professor2@univ.ac.kr</p>
+          </div>
+        </div>
+        <div class="faculty-card">
+          <div class="faculty-img">교수 사진</div>
+          <div class="faculty-info">
+            <h3>김철수</h3>
+            <div class="role">산학협력중점교수</div>
+            <p><strong>전공:</strong> 산업 설비 유지보수 및 안전</p>
+            <p><strong>연구실:</strong> 공학관 303호</p>
+            <p><strong>이메일:</strong> professor3@univ.ac.kr</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-left">
+        <h4>학과 사무실</h4>
+        <p>위치: 공학관 1층 105호</p>
+        <p>전화: 061-000-0000 | 팩스: 061-000-0001</p>
+        <p>이메일: department@univ.ac.kr</p>
+      </div>
+      <div class="footer-right">
+        <p>&copy; 2026 학과명 All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 탭 전환 자바스크립트 -->
+  <script>
+    function openTab(event, tabId) {
+      const tabContents = document.querySelectorAll('.tab-content');
+      tabContents.forEach(content => content.classList.remove('active'));
+
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+  </script>
+</body>
+</html>
